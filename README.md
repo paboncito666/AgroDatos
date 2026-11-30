@@ -46,6 +46,33 @@ python -m src.linea_base
 python -m unittest discover -s pruebas
 python -m experimentos.ejecutar_experimento --rapido
 python -m experimentos.ejecutar_experimento
+| Medición preliminar (Clase 3) | Valor | Unidad |
+|---|---|---|
+| n utilizado | | registros |
+| Tiempo de ejecución (1 corrida) | | s |
+| Equipo y fecha | | — |
+
+## 3. Pregunta de investigación
+_¿Cómo cambia ________ (VD, unidad) cuando ________ (VI), manteniendo ________ (VC)?_
+
+## 4. Hipótesis
+Ver [docs/hipotesis.md](docs/hipotesis.md).
+
+## 5. Estrategias
+| Id | Estrategia | Idea principal | Efecto físico esperado | Responsable |
+|---|---|---|---|---|
+| A | Línea base | (situación inicial) | — | R2 |
+| B | Procesos por lote | Un proceso toma cada lote de 50 000 números. | Puede bajar t al usar varios núcleos; crear y coordinar procesos añade sobrecosto. | R3 |
+| C | Procesos por grupo | Cada proceso toma un grupo contiguo de lotes. | Menos tareas reduce coordinación, pero un reparto grueso puede dejar núcleos ociosos. | R3 |
+
+## 6. Cómo reproducir
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt                          # opcional: psutil, matplotlib
+python -m src.linea_base                                 # situación inicial
+python -m unittest discover -s pruebas                   # corrección
+python -m experimentos.ejecutar_experimento              # experimento formal -> resultados/resultados.csv
+python analizar_resultados.py resultados/resultados.csv
 ```
 
 La medición formal utiliza `[300000, 1000000, 2000000]`, diez repeticiones, un calentamiento y orden aleatorio con semilla 42. La preparación de los lotes queda fuera del cronómetro. Las lecturas de memoria se registran aparte porque `tracemalloc` altera los tiempos. El procedimiento completo está en [`docs/protocolo.md`](docs/protocolo.md).
